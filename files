@@ -1,0 +1,92 @@
+// app/layout.tsx
+import { Toaster } from "sonner";
+import React from "react";
+
+const Layout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+};
+
+export default Layout;
+
+// app/auth/login/page.tsx
+import { toast } from "sonner";
+import React from "react";
+
+const LoginPage = () => {
+  const handleLogin = async () => {
+    try {
+      // Login logic here
+      toast.success("Login successful", { description: "Welcome back to ShopEase!" });
+    } catch (error) {
+      toast.error("Login failed", { description: "Please check your credentials and try again." });
+    }
+  };
+
+  return (
+    <div>
+      <h1>Login</h1>
+      <button onClick={handleLogin}>Login</button>
+    </div>
+  );
+};
+
+export default LoginPage;
+
+// app/auth/register/page.tsx
+import { toast } from "sonner";
+import React from "react";
+
+const RegisterPage = () => {
+  const handleRegister = async () => {
+    try {
+      // Registration logic here
+      toast.success("Registration successful", { description: "Welcome to ShopEase! You're now logged in." });
+    } catch (error) {
+      if (error.message === "Password mismatch") {
+        toast.error("Password mismatch", { description: "Passwords do not match. Please try again." });
+      } else {
+        toast.error("Registration failed", { description: "Please try again with different credentials." });
+      }
+    }
+  };
+
+  return (
+    <div>
+      <h1>Register</h1>
+      <button onClick={handleRegister}>Register</button>
+    </div>
+  );
+};
+
+export default RegisterPage;
+
+// app/auth/signup/page.tsx
+import { toast } from "sonner";
+import React from "react";
+
+const SignupPage = () => {
+  const handleSignup = async () => {
+    try {
+      // Signup logic here
+      toast.success("Welcome!", { description: "Your account has been created." });
+    } catch (error) {
+      toast.error("Signup failed", { description: "Please try again." });
+    }
+  };
+
+  return (
+    <div>
+      <h1>Signup</h1>
+      <button onClick={handleSignup}>Signup</button>
+    </div>
+  );
+};
+
+export default SignupPage;

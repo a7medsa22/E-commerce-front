@@ -1,0 +1,13 @@
+// app/layout.tsx
+import { AuthProvider } from "@/context/AuthContext";
+// components/header.tsx
+import { useAuth } from "@/hooks/useAuth";
+// app/auth/login/page.tsx
+import { useAuth } from "@/hooks/useAuth";
+<Link href="/auth/signup" className="text-primary hover:underline">
+// app/auth/register/page.tsx
+import { useAuth } from "@/hooks/useAuth";
+// app/dashboard/page.tsx
+import { useAuth } from "@/hooks/useAuth";
+// app/admin/page.tsx
+import { useAuth } from "@/hooks/useAuth";
